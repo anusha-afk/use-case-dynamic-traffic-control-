@@ -1,0 +1,19 @@
+#Dynamic Traffic Control
+import pandas as pd
+import numpy as np
+
+# Simulating a sensor reading for a busy intersection
+def traffic_optimizer(vehicle_count, wait_time):
+    # Rule-based logic for light adjustment
+    if vehicle_count > 50 and wait_time > 120:
+        return "Extend Green Light by 30s"
+    elif vehicle_count < 5:
+        return "Switch to Sensor-Only Mode"
+    else:
+        return "Maintain Standard Cycle"
+
+# Applying this logic across a city-wide dataset
+data = {'Intersection': ['Main St', 'Oak Rd'], 'Cars': [65, 4]}
+df = pd.DataFrame(data)
+df['Action'] = df['Cars'].apply(lambda x: traffic_optimizer(x, 130))
+print(df)
